@@ -1,36 +1,25 @@
-/**
- * Definition for singly-linked list.
- * function ListNode(val, next) {
- *     this.val = (val===undefined ? 0 : val)
- *     this.next = (next===undefined ? null : next)
- * }
- */
-/**
- * @param {ListNode} l1
- * @param {ListNode} l2
- * @return {ListNode}
- */
 var addTwoNumbers = function (l1, l2) {
-  let r1 = "";
-  let r2 = "";
+  let dummy = new ListNode(0);
+  let current = dummy;
+  let carry = 0;
 
-  for (let i = l1.length - 1; i >= 0; i--) {
-    r1 += String(l1[i]);
+  while (l1 !== null || l2 !== null || carry !== 0) {
+    const v1 = l1 ? l1.val : 0;
+    const v2 = l2 ? l2.val : 0;
+
+    const sum = v1 + v2 + carry;
+    carry = Math.floor(sum / 10);
+
+    current.next = new ListNode(sum % 10);
+    current = current.next;
+
+    if (l1) l1 = l1.next;
+    if (l2) l2 = l2.next;
   }
 
-  for (let j = l2.length - 1; j >= 0; j--) {
-    r2 += String(l2[j]);
-  }
-
-  const max = String(Number(r1) + Number(r2));
-  let result = [];
-
-  for (let k = max.length - 1; k >= 0; k--) {
-    result.push(Number(max[k]));
-  }
-
-  return result;
+  return dummy.next;
 };
+
 
 console.log(addTwoNumbers([2, 4, 3], [5, 6, 4]));
 console.log(addTwoNumbers([0], [0]));
